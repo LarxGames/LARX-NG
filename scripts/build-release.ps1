@@ -75,12 +75,23 @@ function Assert-BuildId([string]$Name, [byte[]]$Bytes, [string]$Expected) {
     }
 }
 
+# Sets a process environment variable, or removes it for $null. (Assigning $null through
+# SetEnvironmentVariable can leave an empty string behind on PowerShell 7, and cargo then
+# fails parsing e.g. CARGO_PROFILE_RELEASE_CODEGEN_UNITS="".)
+function Set-ProcessEnv([string]$Name, $Value) {
+    if ($null -eq $Value -or $Value -eq '') {
+        Remove-Item -LiteralPath "Env:$Name" -ErrorAction SilentlyContinue
+    } else {
+        Set-Item -LiteralPath "Env:$Name" -Value $Value
+    }
+}
+
 # Runs a native command in a folder with extra environment variables, restoring them after.
 function Invoke-Build([string]$Dir, [hashtable]$Env, [scriptblock]$Command) {
     $previous = @{}
     foreach ($name in $Env.Keys) {
         $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
-        [Environment]::SetEnvironmentVariable($name, $Env[$name], 'Process')
+        Set-ProcessEnv $name $Env[$name]
     }
     Push-Location -LiteralPath $Dir
     # cargo and pnpm report progress on stderr; with output redirected, Windows PowerShell
@@ -92,7 +103,7 @@ function Invoke-Build([string]$Dir, [hashtable]$Env, [scriptblock]$Command) {
     } finally {
         Pop-Location
         foreach ($name in $previous.Keys) {
-            [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process')
+            Set-ProcessEnv $name $previous[$name]
         }
     }
 }
