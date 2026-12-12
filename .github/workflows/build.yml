@@ -1,41 +1,29 @@
-name: Build Larxing (Windows)
-
-# Manual build: GitHub -> Actions -> "Build Larxing (Windows)" -> Run workflow.
-# The finished larxing-win64.zip appears under "Artifacts" on the run page.
-
+name: Build LARXING
 on:
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
-      - name: Install Rust toolchain (from rust-toolchain.toml)
+      - name: Install Rust target
         shell: pwsh
-        run: |
-          rustup show
-          rustc --version
-          cargo --version
+        run: rustup target add x86_64-pc-windows-msvc
 
-      - name: Build release package
+      - name: Enable pnpm
         shell: pwsh
-        run: .\scripts\build-release.ps1
+        run: corepack enable
 
-      - uses: actions/upload-artifact@v4
+      - name: Build
+        shell: pwsh
+        run: .\scripts\build-release.ps1 -SkipInstaller
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
         with:
-          name: larxing-win64
-          path: |
-            dist/larxing-win64.zip
-            dist/SHA256SUMS.txt
-          if-no-files-found: error
+          name: larxing-release
+          path: dist/*
