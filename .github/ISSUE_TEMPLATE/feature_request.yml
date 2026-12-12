@@ -1,5 +1,5 @@
 name: Feature request
-description: An idea or improvement for Larxing.
+description: An idea or improvement for LARXING.
 labels: ["enhancement"]
 body:
   - type: textarea
