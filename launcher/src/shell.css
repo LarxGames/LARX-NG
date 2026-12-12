@@ -8,31 +8,31 @@
  *   - filled controls with no outlines, one corner radius (--r) for all of them;
  *   - big page title, label-left / control-right rows on hairlines;
  *   - the main action (Play / Stop) always in the footer, bottom right;
- *   - the italic wordmark is the only slanted thing.
+ *   - the logo image sits at the top of the rail.
  * Sizes are for a 1040x700 window; main.ts zooms the whole page with the window.
  * ============================================================================ */
 
 @font-face {
-  font-family: Archivo;
-  src: url(./fonts/archivo-latin.woff2) format("woff2");
+  font-family: "Exo 2";
+  src: url(./fonts/exo-2-latin-ext-wght-normal.woff2) format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-style: normal;
   font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: Archivo;
-  src: url(./fonts/archivo-italic-latin.woff2) format("woff2");
+  font-family: "Exo 2";
+  src: url(./fonts/exo-2-latin-wght-normal.woff2) format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-style: italic;
+  font-style: normal;
   font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --font-sans: Archivo, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --font-display: Archivo, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Exo 2", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Exo 2", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --r: 8px;
   --r-in: 6px;
   --radius-xs: var(--r-in);
@@ -56,19 +56,19 @@
 
 :root[lang="zh-CN"],
 :root[lang="zh-TW"] {
-  --font-sans: Archivo, "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft JhengHei UI", system-ui, sans-serif;
-  --font-display: Archivo, "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft JhengHei UI", system-ui, sans-serif;
+  --font-sans: "Exo 2", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft JhengHei UI", system-ui, sans-serif;
+  --font-display: "Exo 2", "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft JhengHei UI", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "Microsoft YaHei UI", monospace;
 }
 
 :root[lang="ko"] {
-  --font-sans: Archivo, "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
-  --font-display: Archivo, "Segoe UI Variable Display", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-sans: "Exo 2", "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: "Exo 2", "Segoe UI Variable Display", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
 }
 
 html,
 body {
-  font: 500 14px/1.45 var(--font-sans);
+  font: 500 13px/1.45 var(--font-sans);
   font-variant-numeric: tabular-nums;
   background: var(--frame);
   cursor: default;
@@ -183,7 +183,7 @@ select:disabled {
   gap: 12px;
   border: 0;
   border-radius: var(--r);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--fg-muted);
 }
@@ -214,7 +214,7 @@ select:disabled {
   color: var(--accent-fg);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 11px;
+  font-size: 10px;
   padding: 2px 7px;
 }
 
@@ -280,7 +280,7 @@ select:disabled {
 
 .rail-link-text strong {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
@@ -288,7 +288,7 @@ select:disabled {
 }
 
 .rail-link-text small {
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   opacity: 0.82;
   white-space: nowrap;
@@ -302,7 +302,7 @@ select:disabled {
   border-radius: var(--r);
   background: var(--raise);
   color: var(--fg-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -325,7 +325,7 @@ select:disabled {
 
 .rail-update-ver {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--fg);
   opacity: 1;
@@ -366,7 +366,7 @@ select:disabled {
 
 .page-title {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 27.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.08;
@@ -381,7 +381,7 @@ select:disabled {
 .page-meta {
   margin-top: 6px;
   max-width: 72ch;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--fg-muted);
 }
 
@@ -414,7 +414,7 @@ select:disabled {
   border-radius: var(--r);
   background: transparent;
   color: var(--fg-muted);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   text-align: left;
 }
@@ -447,7 +447,7 @@ select:disabled {
   background: transparent;
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 650;
   max-width: none;
   min-width: 0;
@@ -458,7 +458,7 @@ select:disabled {
   padding: 0 12px;
   background: transparent;
   color: var(--fg-muted);
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 
 .actionbar .btn.text:hover:not(:disabled) {
@@ -471,7 +471,7 @@ select:disabled {
   min-width: 150px;
   padding: 0 26px;
   gap: 10px;
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 750;
   letter-spacing: 0.01em;
 }
@@ -513,7 +513,7 @@ select:disabled {
   border-radius: var(--r);
   background: var(--raise);
   color: var(--fg);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -525,7 +525,7 @@ select:disabled {
 .btn.sm {
   height: 32px;
   padding: 0 12px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .btn.icon-only {
@@ -562,7 +562,7 @@ select:disabled {
   margin-right: -8px;
   border-radius: var(--r-in);
   color: var(--fg-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -578,7 +578,7 @@ select:disabled {
   border: 1px solid transparent;
   border-radius: var(--r);
   background: var(--well);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -622,7 +622,7 @@ select:disabled {
   border: 0;
   border-radius: var(--r-in);
   color: var(--fg-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -682,7 +682,7 @@ select:disabled {
 .slider-readout {
   font-family: var(--font-sans);
   font-weight: 650;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .progress-track {
@@ -712,7 +712,7 @@ select:disabled {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 750;
 }
 
@@ -728,7 +728,7 @@ select:disabled {
 .notice {
   padding: 12px 14px 12px 18px;
   margin-bottom: 18px;
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 
 .notice.error {
@@ -746,7 +746,7 @@ select:disabled {
 }
 
 .callout-text {
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 
 .update-banner {
@@ -755,7 +755,7 @@ select:disabled {
 }
 
 .update-banner-copy strong {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -765,6 +765,39 @@ select:disabled {
 
 .play-stack {
   gap: 18px;
+}
+
+/* banner image: fades to black at the bottom edge */
+.hero {
+  position: relative;
+  flex: none;
+  height: 200px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, 0.6) 68%,
+    #000 100%
+  );
+  pointer-events: none;
 }
 
 .section-head {
@@ -778,7 +811,7 @@ select:disabled {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -816,7 +849,7 @@ select:disabled {
 }
 
 .quick-label {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0;
   text-transform: none;
@@ -824,7 +857,7 @@ select:disabled {
 }
 
 .quick-hint {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--fg-subtle);
 }
@@ -858,7 +891,7 @@ select:disabled {
 }
 
 .mfg-inline-info {
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 
 .mfg-inline-info strong {
@@ -888,7 +921,7 @@ select:disabled {
 }
 
 .live-stat-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -897,9 +930,8 @@ select:disabled {
 
 .live-stat-val {
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: 31.5px;
   font-weight: 800;
-  font-stretch: 105%;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--fg);
@@ -907,7 +939,7 @@ select:disabled {
 
 .live-stat-val small {
   margin-left: 5px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0;
   color: var(--fg-muted);
@@ -922,19 +954,19 @@ select:disabled {
 }
 
 .shader-drawer-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .shader-drawer-msg {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .shader-pct {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 800;
 }
 
@@ -951,13 +983,13 @@ select:disabled {
 }
 
 .shader-counter dt {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
 }
 
 .shader-counter dd {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 750;
 }
 
@@ -985,7 +1017,7 @@ select:disabled {
   border-radius: var(--r-in);
   background: var(--raise);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -994,12 +1026,12 @@ select:disabled {
 }
 
 .step-copy strong {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
 .step-copy small {
-  font-size: 12.5px;
+  font-size: 11.5px;
 }
 
 /* facts strip pinned to the bottom of the page */
@@ -1007,13 +1039,13 @@ select:disabled {
   margin-top: auto;
   padding: 4px 0 0;
   gap: 8px 22px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .fact-item {
   gap: 8px;
   padding: 3px 0;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 550;
 }
 
@@ -1044,7 +1076,7 @@ select:disabled {
 
 .underline-tab {
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--fg-subtle);
 }
@@ -1067,7 +1099,7 @@ select:disabled {
   border: 0;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
@@ -1083,12 +1115,12 @@ select:disabled {
 }
 
 .setting-label {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 650;
 }
 
 .setting-desc {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg-subtle);
 }
 
@@ -1099,7 +1131,7 @@ select:disabled {
 .adv-section-title,
 .adv-group-title {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.08em;
   color: var(--fg-subtle);
@@ -1144,7 +1176,7 @@ select:disabled {
   border: 0;
   border-radius: var(--r);
   background: var(--raise);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1164,7 +1196,7 @@ select:disabled {
   border: 0;
   border-radius: var(--r);
   background: var(--raise);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -1189,7 +1221,7 @@ select:disabled {
 
 .kb-pill-key {
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
@@ -1201,7 +1233,7 @@ select:disabled {
   height: 30px;
   border-radius: var(--r-in);
   border-color: var(--raise-hi);
-  font-size: 12.5px;
+  font-size: 11.5px;
 }
 
 .kb-capture-box {
@@ -1237,7 +1269,7 @@ select:disabled {
 .verify-badge {
   height: 28px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .verify-badge[data-status="Verified"] {
@@ -1250,12 +1282,12 @@ select:disabled {
 }
 
 .runtime-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 750;
 }
 
 .runtime-detail {
-  font-size: 13px;
+  font-size: 12px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1268,7 +1300,7 @@ select:disabled {
   border: 0;
   border-radius: var(--r);
   background: var(--raise);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1416,11 +1448,15 @@ select:disabled {
   }
 
   .page-title {
-    font-size: 25px;
+    font-size: 23px;
   }
 
   .btn-launch {
     height: 42px;
+  }
+
+  .hero {
+    height: 140px;
   }
 }
 
@@ -1457,7 +1493,7 @@ select:disabled {
   gap: 4px;
 }
 .setup-flags {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-subtle);
 }
 .runtime-tag.setup-tag-bad {

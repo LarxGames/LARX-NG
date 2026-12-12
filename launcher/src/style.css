@@ -34,7 +34,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 13.5px/1.5 var(--font-sans);
+  font: 400 12.5px/1.5 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow: hidden;
@@ -196,7 +196,7 @@ dd {
 
 .titlebar-name {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--fg);
@@ -287,7 +287,7 @@ dd {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--fg-muted);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
   text-align: left;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
@@ -337,7 +337,7 @@ dd {
 
 .nav-pill {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   padding: 2px 6px;
@@ -370,7 +370,7 @@ dd {
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--fg-muted);
-  font-size: 12px;
+  font-size: 11px;
   text-align: left;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -396,7 +396,7 @@ dd {
   justify-content: space-between;
   padding: 0 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-subtle);
 }
 
@@ -469,7 +469,7 @@ dd {
 
 .topbar-title {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--fg);
@@ -478,7 +478,7 @@ dd {
 
 .topbar-meta {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-subtle);
   white-space: nowrap;
   overflow: hidden;
@@ -503,7 +503,7 @@ dd {
   background: var(--surface);
   color: var(--fg-muted);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-variant-numeric: tabular-nums;
   max-width: 240px;
 }
@@ -525,7 +525,7 @@ dd {
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--fg);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
@@ -598,7 +598,7 @@ dd {
   border: 1px solid var(--border-strong);
   border-left: 2px solid var(--accent);
   border-radius: var(--radius-sm);
-  font-size: 12.5px;
+  font-size: 11.5px;
   line-height: 1.45;
   color: var(--fg);
   white-space: pre-wrap;
@@ -658,7 +658,7 @@ dd {
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--fg);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 550;
   white-space: nowrap;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
@@ -706,7 +706,7 @@ dd {
 .btn.sm {
   height: 28px;
   padding: 0 9px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .btn.icon-only {
@@ -728,7 +728,7 @@ dd {
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--fg);
-  font-size: 12.5px;
+  font-size: 11.5px;
   width: 100%;
   transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
@@ -802,7 +802,7 @@ dd {
   position: absolute;
   right: 10px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-subtle);
   pointer-events: none;
 }
@@ -879,7 +879,7 @@ dd {
   border-radius: var(--radius-xs);
   background: transparent;
   color: var(--fg-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -955,7 +955,7 @@ dd {
   min-width: 72px;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--fg);
 }
@@ -1022,14 +1022,14 @@ dd {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 650;
   letter-spacing: -0.015em;
   color: var(--fg);
 }
 
 .card-subtitle {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--fg-subtle);
 }
 
@@ -1072,7 +1072,7 @@ dd {
   min-width: 176px;
   padding: 0 24px;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: -0.015em;
   border-radius: var(--radius-sm);
@@ -1087,7 +1087,7 @@ dd {
 .btn-hero-secondary {
   height: 48px;
   padding: 0 18px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 550;
   border-radius: var(--radius-sm);
 }
@@ -1095,7 +1095,7 @@ dd {
 .btn-hero-subtle {
   height: 48px;
   padding: 0 14px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--fg-muted);
   background: transparent;
@@ -1126,14 +1126,14 @@ dd {
 }
 
 .telemetry-label {
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fg-subtle);
 }
 
 .telemetry-val {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--fg);
 }
@@ -1148,7 +1148,7 @@ dd {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg-muted);
 }
 
@@ -1173,7 +1173,7 @@ dd {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--fg);
   min-width: 0;
@@ -1181,7 +1181,7 @@ dd {
 
 .shader-drawer-msg {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--fg-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1197,7 +1197,7 @@ dd {
 
 .shader-pct {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--fg);
   font-variant-numeric: tabular-nums;
@@ -1222,7 +1222,7 @@ dd {
 }
 
 .shader-counter dt {
-  font-size: 10.5px;
+  font-size: 9.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-subtle);
@@ -1230,7 +1230,7 @@ dd {
 
 .shader-counter dd {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--fg);
   font-variant-numeric: tabular-nums;
@@ -1246,7 +1246,7 @@ dd {
   padding: 2px 4px;
   border-radius: var(--radius-xs);
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 550;
   transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
@@ -1271,7 +1271,7 @@ dd {
 
 .onboarding-head h2 {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 18.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--fg);
@@ -1279,7 +1279,7 @@ dd {
 }
 
 .onboarding-head p {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--fg-muted);
   line-height: 1.5;
 }
@@ -1288,7 +1288,7 @@ dd {
 .settings-sub code,
 .setting-desc code {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   padding: 1px 5px;
   border-radius: var(--radius-xs);
   background: var(--surface);
@@ -1318,7 +1318,7 @@ dd {
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   flex: none;
   background: var(--surface);
@@ -1346,14 +1346,14 @@ dd {
 }
 
 .step-copy strong {
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--fg);
 }
 
 .step-copy small {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-subtle);
   white-space: nowrap;
   overflow: hidden;
@@ -1368,7 +1368,7 @@ dd {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg-muted);
 }
 
@@ -1394,7 +1394,7 @@ dd {
 }
 
 .quick-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1440,7 +1440,7 @@ dd {
   gap: 10px;
   min-width: 0;
   flex: 1;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg);
 }
 
@@ -1467,7 +1467,7 @@ dd {
   gap: 10px 22px;
   flex-wrap: wrap;
   padding: 4px 2px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg-muted);
 }
 
@@ -1480,7 +1480,7 @@ dd {
   padding: 3px 4px;
   border-radius: var(--radius-xs);
   color: var(--fg-muted);
-  font-size: 12.5px;
+  font-size: 11.5px;
   transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 
@@ -1504,13 +1504,13 @@ dd {
   border: 1px solid var(--border);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-muted);
 }
 
 .path-state-inline {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-subtle);
 }
 
@@ -1533,7 +1533,7 @@ dd {
   flex: 1;
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 /* ============================================================================
@@ -1556,7 +1556,7 @@ dd {
 }
 
 .settings-sub {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg-muted);
 }
 
@@ -1577,7 +1577,7 @@ dd {
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-muted);
   max-width: 280px;
   white-space: nowrap;
@@ -1610,7 +1610,7 @@ dd {
   border: 0;
   background: transparent;
   padding: 10px 14px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 550;
   color: var(--fg-muted);
   white-space: nowrap;
@@ -1711,7 +1711,7 @@ dd {
 
 .adv-section-title {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1738,7 +1738,7 @@ dd {
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
   color: var(--fg-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
@@ -1758,7 +1758,7 @@ dd {
 
 .filter-pill-count {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   opacity: 0.72;
 }
 
@@ -1791,7 +1791,7 @@ dd {
 }
 
 .callout-text {
-  font-size: 12.5px;
+  font-size: 11.5px;
   line-height: 1.5;
   color: var(--fg-muted);
 }
@@ -1853,7 +1853,7 @@ dd {
 }
 
 .setting-label {
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 550;
   color: var(--fg);
 }
@@ -1875,7 +1875,7 @@ dd {
 }
 
 .setting-desc {
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.45;
   color: var(--fg-muted);
 }
@@ -1923,7 +1923,7 @@ dd {
 .adv-group-title {
   padding: 12px 18px 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1966,7 +1966,7 @@ dd {
   padding: 40px 24px;
   text-align: center;
   color: var(--fg-subtle);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 /* ============================================================================
@@ -2010,7 +2010,7 @@ dd {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-subtle);
   min-width: 0;
 }
@@ -2058,14 +2058,14 @@ dd {
 
 .runtime-title {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--fg);
 }
 
 .runtime-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   padding: 1px 7px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
@@ -2075,18 +2075,18 @@ dd {
 
 .runtime-folder-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   color: var(--fg-subtle);
 }
 
 .runtime-detail {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--fg-muted);
 }
 
 .runtime-files-note {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--warn);
   overflow-wrap: anywhere;
 }
@@ -2109,7 +2109,7 @@ dd {
   border: 1px solid var(--border);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--fg-muted);
   white-space: nowrap;
 }
@@ -2147,7 +2147,7 @@ dd {
   justify-content: space-between;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-muted);
 }
 
@@ -2198,7 +2198,7 @@ dd {
   overflow-y: auto;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
   color: var(--fg);
@@ -2224,7 +2224,7 @@ dd {
 }
 
 .log-src {
-  font-size: 10.5px;
+  font-size: 9.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--fg-subtle);
@@ -2245,7 +2245,7 @@ dd {
   text-align: center;
   color: var(--fg-subtle);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .jump-latest {
@@ -2311,7 +2311,7 @@ dd {
   align-items: center;
   gap: 8px;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: -0.015em;
 }
@@ -2327,7 +2327,7 @@ dd {
 
 .drawer-section-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fg-subtle);
@@ -2388,14 +2388,14 @@ dd {
 }
 
 .preset-name {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--fg);
   line-height: 1.2;
 }
 
 .preset-tagline {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-subtle);
   line-height: 1.25;
 }
@@ -2428,7 +2428,7 @@ dd {
 }
 
 .swatch-field-label {
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 550;
   color: var(--fg-muted);
 }
@@ -2469,7 +2469,7 @@ dd {
   background: var(--bg-elevated);
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   text-transform: lowercase;
 }
 
@@ -2490,7 +2490,7 @@ dd {
   align-items: center;
   justify-content: space-between;
   padding: 9px 11px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 550;
   color: var(--fg-muted);
 }
@@ -2527,7 +2527,7 @@ dd {
 }
 
 .token-row-label {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -2626,7 +2626,7 @@ dd {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--fg-subtle);
-  font-size: 11.5px;
+  font-size: 10.5px;
   transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
 }
 
@@ -2650,7 +2650,7 @@ dd {
 
 .rail-update-ver {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   opacity: 0.85;
 }
 
@@ -2692,13 +2692,13 @@ dd {
 }
 
 .update-banner-copy strong {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--fg);
 }
 
 .update-banner-copy small {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--fg-muted);
 }
 
@@ -2757,7 +2757,7 @@ dd {
   border-radius: var(--radius-xs);
   background: var(--surface);
   color: var(--fg-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -2814,7 +2814,7 @@ dd {
 
 .kb-toolbar-path {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2822,7 +2822,7 @@ dd {
 }
 
 .kb-toolbar-hint {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--fg-subtle);
 }
 
@@ -2834,7 +2834,7 @@ dd {
   border: 1px solid var(--border);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--fg-muted);
@@ -2866,7 +2866,7 @@ dd {
   border: none;
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2907,7 +2907,7 @@ dd {
   border-radius: var(--radius-xs);
   background: transparent;
   color: var(--fg-muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 500;
   cursor: pointer;
   transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), background var(--dur) var(--ease);
@@ -2932,7 +2932,7 @@ dd {
 
 .kb-capture-prompt {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;

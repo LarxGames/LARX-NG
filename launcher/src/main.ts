@@ -1259,10 +1259,20 @@ function updateFactsBar(): void {
   if (bar) bar.innerHTML = renderFactsBarInner()
 }
 
+/** Banner image at the top of the Play page; swap launcher/public/hero.png to change it. */
+function renderHero(): string {
+  return `
+        <div class="hero" aria-hidden="true">
+          <img class="hero-img" src="/hero.png" alt="" draggable="false">
+          <div class="hero-fade"></div>
+        </div>`
+}
+
 function renderPlay(): string {
   if (!ready) {
     return `
       <div class="play-stack">
+        ${renderHero()}
         ${renderFirstRunSetup()}
         <footer class="facts-bar" id="play-facts">${renderFactsBarInner()}</footer>
       </div>`
@@ -1270,6 +1280,7 @@ function renderPlay(): string {
 
   return `
     <div class="play-stack">
+      ${renderHero()}
       <section class="live-panel" id="hero-telemetry" aria-label="Live game stats" hidden>
         <div class="live-stat">
           <span class="live-stat-label">Frame rate</span>
