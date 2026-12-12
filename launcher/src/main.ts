@@ -1259,11 +1259,11 @@ function updateFactsBar(): void {
   if (bar) bar.innerHTML = renderFactsBarInner()
 }
 
-/** Banner image at the top of the Play page; swap launcher/public/hero.png to change it. */
+/** Banner image at the top of the Play page; swap launcher/public/xbs_splash.png to change it. */
 function renderHero(): string {
   return `
         <div class="hero" aria-hidden="true">
-          <img class="hero-img" src="/hero.png" alt="" draggable="false">
+          <img class="hero-img" src="/xbs_splash.png" alt="" draggable="false">
           <div class="hero-fade"></div>
         </div>`
 }
