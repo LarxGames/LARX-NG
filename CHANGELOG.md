@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 - LARXING
+
+- LARXING branding: red theme, new logo and launcher icon, and an Optimize for my PC mode that picks settings for your graphics card and CPU.
+
 ## 0.7.0 - Camera controls, background saves and experimental Radeon support
 
 ### Camera and launcher
