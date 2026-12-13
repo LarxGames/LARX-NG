@@ -1256,5 +1256,21 @@ export default {
   "{0}/{1} runtimes verified": "已校验 {0}/{1} 项运行库",
   "{0}: {1} PC Setup {2} not applied yet ({3}). Apply them below and try again.": "{0}：「电脑检查」中还有 {1} 项修复{2}尚未应用（{3}）。请在下方应用后重试。",
   "−1 Level": "降低 1 级",
-  "−2 Levels": "降低 2 级"
+  "−2 Levels": "降低 2 级",
+  "Pick settings that suit this PC": "选择适合这台电脑的设置",
+  "Optimize for my PC": "为我的电脑优化",
+  "Hardware is still being detected. Try again in a moment.": "仍在检测硬件，请稍后再试。",
+  "Stop the running game or shader job before optimizing.": "优化前请先停止正在运行的游戏或着色器任务。",
+  "Set the data folder first (Settings → Game & Paths).": "请先设置数据文件夹（设置 → 游戏与路径）。",
+  "No graphics card was detected, so your settings were left unchanged.": "未检测到显卡，因此设置保持不变。",
+  "Optimized for this PC": "已针对这台电脑优化",
+  "Optimized for {0}": "已针对 {0} 优化",
+  "Install the recommended files under Runtimes for the best result.": "为获得最佳效果，请在 Runtimes 中安装推荐文件。",
+  "You can change any of these in Settings.": "你可以在设置中更改其中任何一项。",
+  "Console profile: {0}": "主机配置：{0}",
+  "Texture detail: −2 levels": "纹理细节：−2 级",
+  "Upscaler: {0}": "超分辨率：{0}",
+  "Frame generation: off": "帧生成：关闭",
+  "Frame generation: {0}": "帧生成：{0}",
+  "Rendering threads: {0}": "渲染线程：{0}"
 } satisfies Record<string, string>

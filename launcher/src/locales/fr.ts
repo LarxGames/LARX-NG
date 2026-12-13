@@ -1302,5 +1302,21 @@ export default {
   "{0}/{1} runtimes verified": "{0}/{1} composants vérifiés",
   "{0}: {1} PC Setup {2} not applied yet ({3}). Apply them below and try again.": "{0} : {1} correctif(s) de Configuration PC {2} pas encore appliqué(s) ({3}). Appliquez-les ci-dessous puis réessayez.",
   "−1 Level": "−1 niveau",
-  "−2 Levels": "−2 niveaux"
+  "−2 Levels": "−2 niveaux",
+  "Pick settings that suit this PC": "Choisit des réglages adaptés à ce PC",
+  "Optimize for my PC": "Optimiser pour mon PC",
+  "Hardware is still being detected. Try again in a moment.": "Le matériel est encore en cours de détection. Réessayez dans un instant.",
+  "Stop the running game or shader job before optimizing.": "Arrêtez le jeu ou la tâche de shaders en cours avant d'optimiser.",
+  "Set the data folder first (Settings → Game & Paths).": "Définissez d'abord le dossier de données (Paramètres → Jeu et dossiers).",
+  "No graphics card was detected, so your settings were left unchanged.": "Aucune carte graphique détectée : vos réglages n'ont pas été modifiés.",
+  "Optimized for this PC": "Optimisé pour ce PC",
+  "Optimized for {0}": "Optimisé pour {0}",
+  "Install the recommended files under Runtimes for the best result.": "Pour un meilleur résultat, installez les fichiers recommandés dans Runtimes.",
+  "You can change any of these in Settings.": "Vous pouvez modifier chacun de ces réglages dans les paramètres.",
+  "Console profile: {0}": "Profil console : {0}",
+  "Texture detail: −2 levels": "Détail des textures : −2 niveaux",
+  "Upscaler: {0}": "Upscaler : {0}",
+  "Frame generation: off": "Génération d'images : désactivée",
+  "Frame generation: {0}": "Génération d'images : {0}",
+  "Rendering threads: {0}": "Threads de rendu : {0}"
 } satisfies Record<string, string>

@@ -1055,5 +1055,21 @@ export default {
   "{0}/{1} Verified": "Zweryfikowano {0}/{1}",
   "{0}/{1} runtimes verified": "Zweryfikowane komponenty: {0}/{1}",
   "−1 Level": "−1 poziom",
-  "−2 Levels": "−2 poziomy"
+  "−2 Levels": "−2 poziomy",
+  "Pick settings that suit this PC": "Dobiera ustawienia odpowiednie dla tego komputera",
+  "Optimize for my PC": "Optymalizuj dla mojego komputera",
+  "Hardware is still being detected. Try again in a moment.": "Sprzęt jest jeszcze wykrywany. Spróbuj ponownie za chwilę.",
+  "Stop the running game or shader job before optimizing.": "Przed optymalizacją zatrzymaj działającą grę lub zadanie shaderów.",
+  "Set the data folder first (Settings → Game & Paths).": "Najpierw ustaw folder danych (Ustawienia → Gra i ścieżki).",
+  "No graphics card was detected, so your settings were left unchanged.": "Nie wykryto karty graficznej, więc ustawienia pozostały bez zmian.",
+  "Optimized for this PC": "Zoptymalizowano dla tego komputera",
+  "Optimized for {0}": "Zoptymalizowano dla: {0}",
+  "Install the recommended files under Runtimes for the best result.": "Aby uzyskać najlepszy efekt, zainstaluj zalecane pliki w sekcji Runtimes.",
+  "You can change any of these in Settings.": "Każde z tych ustawień możesz zmienić w Ustawieniach.",
+  "Console profile: {0}": "Profil konsoli: {0}",
+  "Texture detail: −2 levels": "Szczegóły tekstur: −2 poziomy",
+  "Upscaler: {0}": "Skalowanie: {0}",
+  "Frame generation: off": "Generowanie klatek: wyłączone",
+  "Frame generation: {0}": "Generowanie klatek: {0}",
+  "Rendering threads: {0}": "Wątki renderowania: {0}"
 } satisfies Record<string, string>

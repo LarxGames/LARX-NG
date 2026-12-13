@@ -1055,5 +1055,21 @@ export default {
   "{0}/{1} Verified": "تم التحقق من {0}/{1}",
   "{0}/{1} runtimes verified": "مكونات التشغيل التي تم التحقق منها: {0}/{1}",
   "−1 Level": "خفض مستوى واحد",
-  "−2 Levels": "خفض مستويين"
+  "−2 Levels": "خفض مستويين",
+  "Pick settings that suit this PC": "يختار إعدادات مناسبة لهذا الجهاز",
+  "Optimize for my PC": "تحسين لجهازي",
+  "Hardware is still being detected. Try again in a moment.": "لا يزال العتاد قيد الاكتشاف. حاول مرة أخرى بعد قليل.",
+  "Stop the running game or shader job before optimizing.": "أوقف اللعبة أو مهمة الشيدرز الجارية قبل التحسين.",
+  "Set the data folder first (Settings → Game & Paths).": "حدّد مجلد البيانات أولاً (الإعدادات ← اللعبة والمسارات).",
+  "No graphics card was detected, so your settings were left unchanged.": "لم يتم اكتشاف بطاقة رسومات، لذلك لم تتغير إعداداتك.",
+  "Optimized for this PC": "تم التحسين لهذا الجهاز",
+  "Optimized for {0}": "تم التحسين لـ {0}",
+  "Install the recommended files under Runtimes for the best result.": "للحصول على أفضل نتيجة، ثبّت الملفات الموصى بها ضمن Runtimes.",
+  "You can change any of these in Settings.": "يمكنك تغيير أي من هذه الإعدادات من الإعدادات.",
+  "Console profile: {0}": "ملف تعريف وحدة التحكم: {0}",
+  "Texture detail: −2 levels": "تفاصيل الخامات: ‎−2 مستوى",
+  "Upscaler: {0}": "المُكبِّر: {0}",
+  "Frame generation: off": "توليد الإطارات: متوقف",
+  "Frame generation: {0}": "توليد الإطارات: {0}",
+  "Rendering threads: {0}": "خيوط العرض: {0}"
 } satisfies Record<string, string>

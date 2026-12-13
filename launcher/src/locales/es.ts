@@ -1055,5 +1055,21 @@ export default {
   "{0}/{1} Verified": "{0}/{1} verificados",
   "{0}/{1} runtimes verified": "{0}/{1} componentes verificados",
   "−1 Level": "−1 nivel",
-  "−2 Levels": "−2 niveles"
+  "−2 Levels": "−2 niveles",
+  "Pick settings that suit this PC": "Elige ajustes adecuados para este PC",
+  "Optimize for my PC": "Optimizar para mi PC",
+  "Hardware is still being detected. Try again in a moment.": "Aún se está detectando el hardware. Inténtalo de nuevo en un momento.",
+  "Stop the running game or shader job before optimizing.": "Detén el juego o la tarea de shaders en curso antes de optimizar.",
+  "Set the data folder first (Settings → Game & Paths).": "Primero indica la carpeta de datos (Ajustes → Juego y rutas).",
+  "No graphics card was detected, so your settings were left unchanged.": "No se detectó ninguna tarjeta gráfica, así que tus ajustes no cambiaron.",
+  "Optimized for this PC": "Optimizado para este PC",
+  "Optimized for {0}": "Optimizado para {0}",
+  "Install the recommended files under Runtimes for the best result.": "Instala los archivos recomendados en Runtimes para obtener el mejor resultado.",
+  "You can change any of these in Settings.": "Puedes cambiar cualquiera de estos ajustes en Ajustes.",
+  "Console profile: {0}": "Perfil de consola: {0}",
+  "Texture detail: −2 levels": "Detalle de texturas: −2 niveles",
+  "Upscaler: {0}": "Escalador: {0}",
+  "Frame generation: off": "Generación de fotogramas: desactivada",
+  "Frame generation: {0}": "Generación de fotogramas: {0}",
+  "Rendering threads: {0}": "Hilos de renderizado: {0}"
 } satisfies Record<string, string>

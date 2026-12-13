@@ -1300,5 +1300,21 @@ export default {
   "{0}: {1} PC Setup fixes are not applied yet ({2}). Apply them below and try again.": "{0}：還有 {1} 項電腦檢查修復尚未應用（{2}）。請在下方應用後重試。",
   "{0}: {1} PC Setup {2} not applied yet ({3}). Apply them below and try again.": "{0}：「電腦設定」中還有 {1} 項修復{2}尚未套用（{3}）。請在下方套用後再試一次。",
   "−1 Level": "降低 1 級",
-  "−2 Levels": "降低 2 級"
+  "−2 Levels": "降低 2 級",
+  "Pick settings that suit this PC": "選擇適合這台電腦的設定",
+  "Optimize for my PC": "為我的電腦最佳化",
+  "Hardware is still being detected. Try again in a moment.": "仍在偵測硬體，請稍後再試。",
+  "Stop the running game or shader job before optimizing.": "最佳化前請先停止正在執行的遊戲或著色器工作。",
+  "Set the data folder first (Settings → Game & Paths).": "請先設定資料資料夾（設定 → 遊戲與路徑）。",
+  "No graphics card was detected, so your settings were left unchanged.": "未偵測到顯示卡，因此設定保持不變。",
+  "Optimized for this PC": "已針對這台電腦最佳化",
+  "Optimized for {0}": "已針對 {0} 最佳化",
+  "Install the recommended files under Runtimes for the best result.": "為獲得最佳效果，請在 Runtimes 中安裝建議的檔案。",
+  "You can change any of these in Settings.": "你可以在設定中變更其中任何一項。",
+  "Console profile: {0}": "主機設定檔：{0}",
+  "Texture detail: −2 levels": "紋理細節：−2 級",
+  "Upscaler: {0}": "超解析度：{0}",
+  "Frame generation: off": "影格生成：關閉",
+  "Frame generation: {0}": "影格生成：{0}",
+  "Rendering threads: {0}": "算繪執行緒：{0}"
 } satisfies Record<string, string>

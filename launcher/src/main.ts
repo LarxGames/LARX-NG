@@ -3,6 +3,7 @@ import { updateFrameMetrics } from './frameMetrics'
 import { renderMods, type ModChange, type ModList } from './mods'
 import { ShaderStats } from './shaderStats'
 import './mods.css'
+import { computeOptimization } from './optimize'
 import larxingLogo from './assets/larxing-logo.png'
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
@@ -1422,9 +1423,14 @@ function renderPlay(): string {
       <section class="quick-card" aria-label="${tx('Quick graphics settings')}">
         <div class="section-head">
           <h2 class="section-title">${tx('Quick settings')}</h2>
-          <button type="button" class="link-btn" data-jump-settings="graphics">
-            <span>${tx('All settings')}</span>${icons.arrowRight}
-          </button>
+          <div class="section-head-actions">
+            <button type="button" class="btn sm primary" data-action="optimize-pc" title="${tx('Pick settings that suit this PC')}">
+              ${icons.spark}<span>${tx('Optimize for my PC')}</span>
+            </button>
+            <button type="button" class="link-btn" data-jump-settings="graphics">
+              <span>${tx('All settings')}</span>${icons.arrowRight}
+            </button>
+          </div>
         </div>
         <div id="quick-graphics-body">${renderQuickGraphicsInner()}</div>
       </section>
@@ -3497,6 +3503,76 @@ function applyBestPreset(): void {
   refreshSettingsViewPreservingFocus()
 }
 
+const OPTIMIZED_KEY = 'larxing.optimized'
+
+/** Choose settings that suit this PC's graphics card and CPU, then save them. */
+async function applyOptimize(auto = false): Promise<void> {
+  const fail = (text: string) => {
+    if (!auto) setNotice(text, true)
+  }
+  if (!hardware) return fail(t('Hardware is still being detected. Try again in a moment.'))
+  if (isBusyProcess()) return fail(t('Stop the running game or shader job before optimizing.'))
+  if (!config.paths.dataDir) return fail(t('Set the data folder first (Settings → Game & Paths).'))
+
+  const stack = dlssFgStackState()
+  const plan = computeOptimization({
+    hardware,
+    isNvidia: isNvidiaGpu(),
+    dlssReady: stack.dlssReady,
+    streamlineReady: stack.streamlineReady,
+    mfgReady: stack.mfgReady,
+    runtimesChecked: stack.checked,
+  })
+  if (!plan) return fail(t('No graphics card was detected, so your settings were left unchanged.'))
+
+  Object.assign(config.launch, plan.launch)
+  settingsRequest++ // Invalidate older reads of settings.ini.
+  for (const [key, value] of Object.entries(plan.title)) {
+    if (value === 'default') delete values[key]
+    else values[key] = value
+    pendingSettingWrites[key] = value
+  }
+  try {
+    localStorage.setItem(OPTIMIZED_KEY, String(Date.now()))
+  } catch {
+    // Storage can be unavailable; the button still works.
+  }
+
+  const label = t('Optimized for this PC')
+  await Promise.all([
+    saveConfig(label).catch(() => undefined),
+    flushSettingWrites(label).catch(() => undefined),
+  ])
+
+  if (tab === 'Play') {
+    updateQuickGraphics()
+    updateFactsBar()
+  } else if (tab === 'Settings') {
+    refreshSettingsViewPreservingFocus()
+  }
+
+  const lines = plan.summary.map(([message, ...args]) => t(message, ...args)).join(' · ')
+  const missing = runtimesChecked && selectedRuntimes().pending.length > 0
+  const text = [
+    t('Optimized for {0}', compactGpuName(hardware.gpu)),
+    lines,
+    missing ? t('Install the recommended files under Runtimes for the best result.') : t('You can change any of these in Settings.'),
+  ].join('\n')
+  setNotice(text, false, missing ? [{ label: 'Open Runtimes', action: 'notice-open-runtimes', primary: true }] : undefined)
+}
+
+/** The first time the launcher opens, pick settings that suit this PC. */
+async function autoOptimizeOnce(): Promise<void> {
+  try {
+    if (localStorage.getItem(OPTIMIZED_KEY) !== null) return
+  } catch {
+    return
+  }
+  if (!config.paths.dataDir) return
+  await refreshSettings()
+  await applyOptimize(true)
+}
+
 async function resetActiveSettingsTab(): Promise<void> {
   if (settingsTab === 'keybinds') {
     capturingBind = null
@@ -3922,6 +3998,9 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
     }
     case 'apply-best-preset':
       applyBestPreset()
+      break
+    case 'optimize-pc':
+      await applyOptimize(false)
       break
     case 'install-dlss-fg': {
       const stack = dlssFgStackState()
@@ -4767,8 +4846,9 @@ function mountShell(): void {
       <div class="shell">
         <aside class="rail" aria-label="${tx('Launcher navigation')}">
           <div class="wordmark" data-tauri-drag-region aria-label="LARXING">
-            <span class="wordmark-by" data-tauri-drag-region>By vodka</span>
+            <span class="wordmark-credit" data-tauri-drag-region>Port credit vodka</span>
             <img class="wordmark-logo" src="${larxingLogo}" alt="LARXING" draggable="false" data-tauri-drag-region>
+            <span class="wordmark-by" data-tauri-drag-region>By Larx</span>
           </div>
           <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="${tx('Primary views')}">
             ${TABS.map(
@@ -4969,6 +5049,7 @@ async function main(): Promise<void> {
       updateChrome()
       const meta = el('topbar-meta')
       if (meta && tab === 'Play') meta.textContent = getTopbarSubtitle()
+      void autoOptimizeOnce()
     })
     .catch(error => setNotice(error, true))
 }

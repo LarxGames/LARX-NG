@@ -1271,5 +1271,21 @@ export default {
   "{0}/{1} Verified": "{0}/{1} 검증됨",
   "{0}/{1} runtimes verified": "런타임 {0}/{1} 검증됨",
   "−1 Level": "−1단계",
-  "−2 Levels": "−2단계"
+  "−2 Levels": "−2단계",
+  "Pick settings that suit this PC": "이 PC에 맞는 설정을 선택합니다",
+  "Optimize for my PC": "내 PC에 맞게 최적화",
+  "Hardware is still being detected. Try again in a moment.": "하드웨어를 아직 감지하는 중입니다. 잠시 후 다시 시도하세요.",
+  "Stop the running game or shader job before optimizing.": "최적화하기 전에 실행 중인 게임이나 셰이더 작업을 중지하세요.",
+  "Set the data folder first (Settings → Game & Paths).": "먼저 데이터 폴더를 지정하세요(설정 → 게임 및 경로).",
+  "No graphics card was detected, so your settings were left unchanged.": "그래픽 카드를 감지하지 못해 설정을 변경하지 않았습니다.",
+  "Optimized for this PC": "이 PC에 맞게 최적화됨",
+  "Optimized for {0}": "{0}에 맞게 최적화됨",
+  "Install the recommended files under Runtimes for the best result.": "최상의 결과를 위해 Runtimes에서 권장 파일을 설치하세요.",
+  "You can change any of these in Settings.": "이 설정은 모두 설정 메뉴에서 바꿀 수 있습니다.",
+  "Console profile: {0}": "콘솔 프로필: {0}",
+  "Texture detail: −2 levels": "텍스처 디테일: −2단계",
+  "Upscaler: {0}": "업스케일러: {0}",
+  "Frame generation: off": "프레임 생성: 끔",
+  "Frame generation: {0}": "프레임 생성: {0}",
+  "Rendering threads: {0}": "렌더링 스레드: {0}"
 } satisfies Record<string, string>

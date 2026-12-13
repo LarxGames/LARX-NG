@@ -1055,5 +1055,21 @@ export default {
   "{0}/{1} Verified": "{0}/{1} doğrulandı",
   "{0}/{1} runtimes verified": "{0}/{1} bileşen doğrulandı",
   "−1 Level": "−1 seviye",
-  "−2 Levels": "−2 seviye"
+  "−2 Levels": "−2 seviye",
+  "Pick settings that suit this PC": "Bu bilgisayara uygun ayarları seçer",
+  "Optimize for my PC": "Bilgisayarım için optimize et",
+  "Hardware is still being detected. Try again in a moment.": "Donanım hâlâ algılanıyor. Birazdan tekrar deneyin.",
+  "Stop the running game or shader job before optimizing.": "Optimize etmeden önce çalışan oyunu veya shader işini durdurun.",
+  "Set the data folder first (Settings → Game & Paths).": "Önce veri klasörünü ayarlayın (Ayarlar → Oyun ve dosya yolları).",
+  "No graphics card was detected, so your settings were left unchanged.": "Ekran kartı algılanmadı, ayarlarınız değiştirilmedi.",
+  "Optimized for this PC": "Bu bilgisayar için optimize edildi",
+  "Optimized for {0}": "{0} için optimize edildi",
+  "Install the recommended files under Runtimes for the best result.": "En iyi sonuç için Runtimes bölümündeki önerilen dosyaları kurun.",
+  "You can change any of these in Settings.": "Bunların hepsini Ayarlar bölümünden değiştirebilirsiniz.",
+  "Console profile: {0}": "Konsol profili: {0}",
+  "Texture detail: −2 levels": "Doku detayı: −2 seviye",
+  "Upscaler: {0}": "Ölçekleyici: {0}",
+  "Frame generation: off": "Kare üretimi: kapalı",
+  "Frame generation: {0}": "Kare üretimi: {0}",
+  "Rendering threads: {0}": "Render iş parçacıkları: {0}"
 } satisfies Record<string, string>

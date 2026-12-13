@@ -209,6 +209,12 @@ select:disabled {
   color: var(--fg);
 }
 
+.section-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .wordmark-logo {
   display: block;
   width: 100%;
@@ -217,6 +223,15 @@ select:disabled {
   margin-top: 2px;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.wordmark-credit {
+  align-self: flex-start;
+  color: var(--fg-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
 }
 
 .wordmark-by {
@@ -1622,6 +1637,7 @@ html[dir="rtl"] .select-native[data-option="resolution"]:has(option:checked:not(
   }
 
   .wordmark-by,
+  .wordmark-credit,
   .nav-meta {
     display: none;
   }

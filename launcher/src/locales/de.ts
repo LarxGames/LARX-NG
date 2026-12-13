@@ -1055,5 +1055,21 @@ export default {
   "{0}/{1} Verified": "{0}/{1} geprüft",
   "{0}/{1} runtimes verified": "{0}/{1} Runtimes geprüft",
   "−1 Level": "−1 Stufe",
-  "−2 Levels": "−2 Stufen"
+  "−2 Levels": "−2 Stufen",
+  "Pick settings that suit this PC": "Wählt Einstellungen passend zu diesem PC",
+  "Optimize for my PC": "Für meinen PC optimieren",
+  "Hardware is still being detected. Try again in a moment.": "Die Hardware wird noch erkannt. Versuche es gleich noch einmal.",
+  "Stop the running game or shader job before optimizing.": "Beende vor dem Optimieren das laufende Spiel oder den Shader-Vorgang.",
+  "Set the data folder first (Settings → Game & Paths).": "Lege zuerst den Datenordner fest (Einstellungen → Spiel & Pfade).",
+  "No graphics card was detected, so your settings were left unchanged.": "Es wurde keine Grafikkarte erkannt, deine Einstellungen blieben unverändert.",
+  "Optimized for this PC": "Für diesen PC optimiert",
+  "Optimized for {0}": "Für {0} optimiert",
+  "Install the recommended files under Runtimes for the best result.": "Installiere für das beste Ergebnis die empfohlenen Dateien unter Runtimes.",
+  "You can change any of these in Settings.": "Du kannst alles davon in den Einstellungen ändern.",
+  "Console profile: {0}": "Konsolenprofil: {0}",
+  "Texture detail: −2 levels": "Texturdetails: −2 Stufen",
+  "Upscaler: {0}": "Upscaler: {0}",
+  "Frame generation: off": "Frame-Generierung: aus",
+  "Frame generation: {0}": "Frame-Generierung: {0}",
+  "Rendering threads: {0}": "Render-Threads: {0}"
 } satisfies Record<string, string>

@@ -1315,5 +1315,21 @@ export default {
   "{0}/{1} Verified": "Проверено {0}/{1}",
   "{0}/{1} runtimes verified": "Проверено компонентов: {0}/{1}",
   "−1 Level": "−1 уровень",
-  "−2 Levels": "−2 уровня"
+  "−2 Levels": "−2 уровня",
+  "Pick settings that suit this PC": "Подбирает настройки под этот компьютер",
+  "Optimize for my PC": "Оптимизировать для моего ПК",
+  "Hardware is still being detected. Try again in a moment.": "Оборудование ещё определяется. Повторите через минуту.",
+  "Stop the running game or shader job before optimizing.": "Перед оптимизацией остановите запущенную игру или задачу шейдеров.",
+  "Set the data folder first (Settings → Game & Paths).": "Сначала укажите папку данных (Настройки → Игра и пути).",
+  "No graphics card was detected, so your settings were left unchanged.": "Видеокарта не обнаружена, поэтому настройки не изменены.",
+  "Optimized for this PC": "Оптимизировано для этого ПК",
+  "Optimized for {0}": "Оптимизировано для {0}",
+  "Install the recommended files under Runtimes for the best result.": "Для лучшего результата установите рекомендуемые файлы в разделе Runtimes.",
+  "You can change any of these in Settings.": "Любой из этих параметров можно изменить в настройках.",
+  "Console profile: {0}": "Профиль консоли: {0}",
+  "Texture detail: −2 levels": "Детализация текстур: −2 уровня",
+  "Upscaler: {0}": "Апскейлер: {0}",
+  "Frame generation: off": "Генерация кадров: выкл.",
+  "Frame generation: {0}": "Генерация кадров: {0}",
+  "Rendering threads: {0}": "Потоки рендеринга: {0}"
 } satisfies Record<string, string>
