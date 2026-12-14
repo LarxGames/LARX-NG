@@ -2,6 +2,8 @@
 
 ## 1.4.0 - Larxing
 
+- New start-up animation.
+
 - Optimize mode on the Play page: picks settings for the detected graphics card; turning it off restores the previous ones.
 - New logo and icons. Executables, package and installer are renamed to Larxing.
 

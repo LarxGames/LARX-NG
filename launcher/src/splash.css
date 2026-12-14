@@ -82,28 +82,51 @@
   transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sp-logo {
-  position: relative;
+/* Intro timeline: the orbit draws (0s), two copies of the logo close in along
+ * its bevel angle (0.2s), they meet with a flash (0.95s), the name lands (1.15s). */
+.sp-logo, .sp-ghost {
   width: 100%;
   height: 100%;
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.sp-logo {
+  position: relative;
   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sp-blue) 70%, transparent));
   animation:
-    sp-logo-in 1300ms cubic-bezier(0.2, 0.9, 0.2, 1.08) both,
-    sp-float 4.8s ease-in-out 1400ms infinite;
+    sp-logo-in 750ms cubic-bezier(0.7, 0, 0.2, 1) 550ms both,
+    sp-float 4.8s ease-in-out 1800ms infinite;
 }
 
 @keyframes sp-logo-in {
-  0% { opacity: 0; transform: scale(0.55) rotate(-8deg); filter: blur(14px) drop-shadow(0 0 0 transparent); }
-  55% { opacity: 1; }
-  100% { opacity: 1; transform: scale(1) rotate(0); filter: blur(0) drop-shadow(0 0 18px color-mix(in srgb, var(--sp-blue) 70%, transparent)); }
+  0% { opacity: 0; clip-path: polygon(-40% -20%, -40% -20%, -70% 120%, -70% 120%); }
+  10% { opacity: 1; }
+  100% { opacity: 1; clip-path: polygon(-40% -20%, 170% -20%, 140% 120%, -70% 120%); }
 }
 
 @keyframes sp-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
+}
+
+.sp-ghost {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: sp-ghost 800ms cubic-bezier(0.6, 0, 0.2, 1) 200ms both;
+}
+
+.sp-ghost-a { --x: -55%; --y: 40%; }
+.sp-ghost-b { --x: 55%; --y: -40%; }
+
+@keyframes sp-ghost {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.25); filter: blur(10px) brightness(1.6); }
+  35% { opacity: 0.7; }
+  85% { opacity: 0.5; }
+  100% { opacity: 0; transform: none; filter: blur(0) brightness(2); }
 }
 
 .sp-glow {
@@ -112,12 +135,51 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--sp-blue) 55%, transparent), transparent 70%);
   opacity: 0;
-  animation: sp-glow 3.2s ease-in-out 500ms infinite;
+  animation: sp-glow 3.2s ease-in-out 950ms infinite;
 }
 
 @keyframes sp-glow {
   0%, 100% { opacity: 0.25; transform: scale(0.92); }
   50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+.sp-orbit {
+  position: absolute;
+  inset: auto;
+  left: -18%;
+  top: 50%;
+  width: 136%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.sp-orbit-line {
+  stroke: color-mix(in srgb, var(--sp-blue) 45%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 100;
+  animation: sp-draw 900ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+@keyframes sp-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.sp-comet {
+  stroke: var(--sp-cyan);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 91;
+  filter: drop-shadow(0 0 7px var(--sp-cyan));
+  animation: sp-comet 900ms cubic-bezier(0.6, 0, 0.3, 1) both, sp-comet 3.6s linear 900ms infinite;
+}
+
+@keyframes sp-comet {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
 
 .sp-ring {
@@ -126,12 +188,51 @@
   border-radius: 50%;
   border: 2px solid color-mix(in srgb, var(--sp-cyan) 70%, transparent);
   opacity: 0;
-  animation: sp-ring 1500ms ease-out 700ms both;
+  animation: sp-ring 1100ms cubic-bezier(0.1, 0.7, 0.3, 1) 950ms both;
 }
 
+.sp-ring-late { animation-delay: 1150ms; border-width: 1px; }
+
 @keyframes sp-ring {
-  0% { opacity: 0.9; transform: scale(0.4); }
-  100% { opacity: 0; transform: scale(1.7); }
+  0% { opacity: 0; transform: scale(0.4); }
+  10% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+.sp-flash {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #fff, color-mix(in srgb, var(--sp-cyan) 60%, transparent) 30%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: sp-flash 600ms ease-out 930ms both;
+}
+
+@keyframes sp-flash {
+  0% { opacity: 0; transform: scale(0.3); }
+  15% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* Glint on the small star at the left of the emblem. */
+.sp-star {
+  position: absolute;
+  left: 18%;
+  top: 37%;
+  width: 26%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: #fff;
+  clip-path: polygon(50% 0, 53% 47%, 100% 50%, 53% 53%, 50% 100%, 47% 53%, 0 50%, 47% 47%);
+  opacity: 0;
+  animation: sp-star 900ms ease-out 1350ms both, sp-star 900ms ease-out 5s infinite alternate;
+}
+
+@keyframes sp-star {
+  0% { opacity: 0; transform: scale(0) rotate(-60deg); }
+  45% { opacity: 1; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: scale(0) rotate(45deg); }
 }
 
 /* A light sweep that only shows where the logo has pixels. */
@@ -143,7 +244,7 @@
   mask: url("./assets/larxing-logo.png") center / contain no-repeat;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%) 160% 0 / 260% 100% no-repeat;
   mix-blend-mode: screen;
-  animation: sp-sheen 2.4s ease-in-out 1000ms 1 both, sp-sheen 5s ease-in-out 4s infinite;
+  animation: sp-sheen 1.4s ease-in-out 1400ms 1 both, sp-sheen 5s ease-in-out 4s infinite;
 }
 
 @keyframes sp-sheen {
@@ -151,26 +252,60 @@
   to { background-position: -60% 0; }
 }
 
+/* Sparks thrown out when the two halves meet (made in splash.ts). */
+.sp-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--len);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--sp-cyan), #fff);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: sp-burst 850ms cubic-bezier(0.1, 0.7, 0.3, 1) calc(950ms + var(--lag)) both;
+}
+
+@keyframes sp-burst {
+  0% { opacity: 0; transform: rotate(var(--a)) translateX(30px) scaleX(0.3); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--far)) scaleX(1); }
+}
+
 .sp-title {
+  display: flex;
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: 0.42em;
-  padding-inline-start: 0.42em; /* balances the trailing letter-spacing */
-  background: linear-gradient(90deg, #8fd2ff, #ffffff 50%, #8fd2ff);
+  font-style: italic;
+  letter-spacing: 0.34em;
+  padding-inline-start: 0.34em; /* balances the trailing letter-spacing */
+  direction: ltr;
+  transition: font-size 500ms ease;
+}
+
+.sp-title span {
+  background: linear-gradient(180deg, #ffffff 35%, #4fc3ff 75%, #2a7bff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sp-title 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) 900ms both;
-  transition: opacity 400ms ease, font-size 500ms ease;
+  animation: sp-letter 550ms cubic-bezier(0.2, 1.3, 0.3, 1) calc(1150ms + var(--i) * 65ms) both;
 }
 
-@keyframes sp-title {
-  from { opacity: 0; letter-spacing: 0.9em; transform: translateY(8px); }
-  to { opacity: 1; letter-spacing: 0.42em; transform: none; }
+@keyframes sp-letter {
+  from { opacity: 0; transform: translate(14px, 18px) skewX(-20deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
 }
 
 #splash[data-stage="pick"] .sp-title { font-size: 16px; }
+
+/* The emblem flies towards the player as the launcher opens. */
+.sp-logo-wrap { isolation: isolate; }
+#splash[data-stage="done"] .sp-logo-wrap {
+  transform: scale(1.7);
+  transition: transform 520ms cubic-bezier(0.6, 0, 1, 0.6);
+}
 
 /* ---- Loading ---- */
 .sp-load {
@@ -364,5 +499,5 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
   }
-  .sp-sparks { display: none; }
+  .sp-sparks, .sp-burst, .sp-comet { display: none; }
 }

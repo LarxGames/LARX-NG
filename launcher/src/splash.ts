@@ -98,9 +98,26 @@ function sparks(): void {
   }
 }
 
+function burst(): void {
+  const host = $<HTMLElement>('.sp-logo-wrap')
+  if (!host || reduceMotion) return
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span')
+    s.className = 'sp-burst'
+    s.setAttribute('aria-hidden', 'true')
+    s.style.setProperty('--a', i * (360 / 28) + Math.random() * 9 + 'deg')
+    s.style.setProperty('--len', 14 + Math.random() * 34 + 'px')
+    s.style.setProperty('--far', 150 + Math.random() * 150 + 'px')
+    s.style.setProperty('--lag', Math.random() * 90 + 'ms')
+    s.addEventListener('animationend', () => s.remove())
+    host.append(s)
+  }
+}
+
 // Keep the launcher out of reach (focus and screen readers) until the overlay leaves.
 appRoot()?.setAttribute('inert', '')
 sparks()
+burst()
 
 /** Wait for the logo animation, then show the loading bar. */
 export async function splashLoading(): Promise<void> {
