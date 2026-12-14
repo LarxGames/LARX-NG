@@ -14,7 +14,7 @@ export type Language =
   | 'pl'
   | 'tr'
   | 'ko'
-export type Tab = 'Play' | 'Setup' | 'Settings' | 'Mods' | 'Runtimes' | 'Console'
+export type Tab = 'Play' | 'Setup' | 'Settings' | 'Mods' | 'Runtimes' | 'Console' | 'Card'
 export type ProcessKind = 'play' | 'shaders' | 'profile'
 export type SettingsTab = 'graphics' | 'upscaling' | 'keybinds' | 'game' | 'advanced'
 export type SprintMode = 'click' | 'hold' | 'tap' | 'holda'
@@ -183,7 +183,7 @@ export interface LiveTelemetry {
 }
 
 export interface Bindings {
-  /** bindings.ini `Enabled`; false when the user turned VODKA's mouse & keyboard off (e.g. for TrueKeys). Not editable in the UI, only round-tripped. */
+  /** bindings.ini `Enabled`; false when the user turned Larxing's mouse & keyboard off (e.g. for TrueKeys). Not editable in the UI, only round-tripped. */
   enabled: boolean
   sensitivity: number
   nativeAim: boolean

@@ -1,8 +1,8 @@
-; LARXING per-user Windows installer (NSIS 3.x / MUI2)
+; Larxing per-user Windows installer (NSIS 3.x / MUI2)
 ; Built by scripts\build-release.ps1 with:
 ;   /DVERSION=x.y.z /DPAYLOAD=<staged-larxing-win64-dir> /DICON=<icon.ico> /DOUTFILE=<LARXING-Setup.exe>
 ;
-; Installs into %LOCALAPPDATA%\LARXING (no admin / UAC required) so LARXING's
+; Installs into %LOCALAPPDATA%\Larxing (no admin / UAC required) so Larxing's
 ; built-in self-updater can update larxing-launcher.exe and larxing.exe in place.
 
 Unicode True
@@ -22,8 +22,8 @@ Unicode True
   !error "OUTFILE must be defined (/DOUTFILE=path)"
 !endif
 
-!define APP_NAME "LARXING"
-!define PUBLISHER "skuza-oss"
+!define APP_NAME "Larxing"
+!define PUBLISHER "LARX"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_NAME}"
 !define APP_KEY "Software\${APP_NAME}"
 
@@ -100,7 +100,7 @@ Section "Uninstall"
   Delete "$SMPROGRAMS\${APP_NAME}\Uninstall ${APP_NAME}.lnk"
   RMDir "$SMPROGRAMS\${APP_NAME}"
 
-  ; Remove only files/folders installed by LARXING (preserve user files if any)
+  ; Remove only files/folders installed by Larxing (preserve user files if any)
   !include "${UNINSTALL_FILES}"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR\shader-replace"

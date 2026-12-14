@@ -36,19 +36,22 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
         println!("cargo:rustc-link-arg-bins=/EXPORT:D3D12SDKVersion,DATA");
         println!("cargo:rustc-link-arg-bins=/EXPORT:D3D12SDKPath,DATA");
+        // Icon of larxing.exe (made from launcher/src-tauri/icons/icon.ico).
+        println!("cargo:rerun-if-changed=icon.res");
+        println!("cargo:rustc-link-arg-bins={}/icon.res", env!("CARGO_MANIFEST_DIR"));
     }
     replacements();
     build_id();
 }
 
-/// Embeds `VODKA_BUILD_ID` (set by `scripts/build-release.ps1` to the commit
+/// Embeds `LARXING_BUILD_ID` (set by `scripts/build-release.ps1` to the commit
 /// and a per-build nonce; `dev` otherwise) as `BUILD_ID` in `main.rs`. The
 /// release script looks for that exact text in the executable it packages,
 /// so it cannot ship an executable left over from an earlier build.
 fn build_id() {
-    println!("cargo:rerun-if-env-changed=VODKA_BUILD_ID");
-    let id = std::env::var("VODKA_BUILD_ID").ok().filter(|v| !v.is_empty());
-    println!("cargo:rustc-env=VODKA_BUILD_ID={}", id.as_deref().unwrap_or("dev"));
+    println!("cargo:rerun-if-env-changed=LARXING_BUILD_ID");
+    let id = std::env::var("LARXING_BUILD_ID").ok().filter(|v| !v.is_empty());
+    println!("cargo:rustc-env=LARXING_BUILD_ID={}", id.as_deref().unwrap_or("dev"));
 }
 
 /// A replacement's stage names and dxc's target profiles.

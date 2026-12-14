@@ -4,7 +4,7 @@ import './splash.css'
 
 /*
  * Start-up sequence:  intro (logo animation) -> loading (progress bar)
- *                     -> pick (choose game folder + vodka.exe) -> done (launcher menu)
+ *                     -> pick (choose game folder + larxing.exe) -> done (launcher menu)
  *
  * main.ts drives it:  splashProgress() while it boots, then splashPicker().
  */

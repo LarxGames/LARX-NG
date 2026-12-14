@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased - Launcher visual identity ("Clear Spirit")
+## 1.4.0 - Larxing
+
+- Optimize mode on the Play page: picks settings for the detected graphics card; turning it off restores the previous ones.
+- New logo and icons. Executables, package and installer are renamed to Larxing.
 
 ### Launcher
 - New layout and design layer `launcher/src/identity.css`, loaded after `shell.css`. The left rail is now a floating dock across the top: wordmark, pill-shaped tabs with a lit bar under the active one, round community buttons and a compact version button. The workspace is one wide floating pane with a floating footer bar. On narrower windows the dock first hides the "by skuza" tag and the update label, then the inactive tab labels. Raised surfaces carry a one-pixel light edge, filled accents use a tonal sheen, the wordmark is upright and widely spaced with a CSS-drawn facet mark, and page titles carry a short light bar.
