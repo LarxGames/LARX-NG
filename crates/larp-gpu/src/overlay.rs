@@ -232,7 +232,7 @@ impl Look {
 }
 
 /// Theme palette for all in-game overlays (F9 performance HUD, F10 settings
-/// menu, and pipeline compilation banner). Mirrors the LARXING launcher's CSS
+/// menu, and pipeline compilation banner). Mirrors the VODKA launcher's CSS
 /// design tokens (`launcher/src/theme.css`), defaulting to **Ember** (dark
 /// volcanic charcoal & orange) and overridable via `LARP_OVERLAY_THEME`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -269,19 +269,19 @@ fn parse_hex_rgb(value: &str) -> Option<[u8; 3]> {
 
 impl OverlayPalette {
     const EMBER: Self = Self {
-        bg: [0x0b, 0x09, 0x09],
-        bg_elevated: [0x13, 0x10, 0x10],
-        surface: [0x1b, 0x15, 0x15],
-        surface_hover: [0x26, 0x1c, 0x1c],
-        border: [0x2a, 0x20, 0x20],
-        border_strong: [0x45, 0x2d, 0x2d],
-        fg: [0xf6, 0xf1, 0xf1],
-        fg_muted: [0xa9, 0x99, 0x99],
-        fg_subtle: [0x73, 0x63, 0x63],
-        accent: [0xe5, 0x13, 0x1f],
+        bg: [0x0c, 0x0b, 0x0a],
+        bg_elevated: [0x14, 0x12, 0x10],
+        surface: [0x1c, 0x19, 0x17],
+        surface_hover: [0x26, 0x22, 0x1f],
+        border: [0x2a, 0x25, 0x22],
+        border_strong: [0x43, 0x3b, 0x35],
+        fg: [0xf5, 0xf2, 0xee],
+        fg_muted: [0xa8, 0x9f, 0x96],
+        fg_subtle: [0x73, 0x6a, 0x62],
+        accent: [0xf9, 0x73, 0x16],
         ok: [0x4a, 0xde, 0x80],
         warn: [0xfb, 0xbf, 0x24],
-        danger: [0xff, 0x8a, 0x8a],
+        danger: [0xf8, 0x71, 0x71],
     };
 
     const OBSIDIAN: Self = Self {

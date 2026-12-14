@@ -1887,7 +1887,7 @@ impl HostHeap {
             }
             return None;
         }
-        // Original LARXING lock-free fast path for already-published draw slots:
+        // Original VODKA lock-free fast path for already-published draw slots:
         // avoids serializing all translator threads on `self.made` mutex when
         // the slot is unchanged (`for_draw && !again`).
         #[cfg(not(feature = "diagnostics"))]

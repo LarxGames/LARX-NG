@@ -38,24 +38,24 @@ export const PALETTE_PRESETS: PalettePreset[] = [
   {
     id: 'ember',
     backendPreset: 'ember',
-    name: 'Ember',
-    tagline: 'Dark charcoal & red',
+    name: 'Glacier',
+    tagline: 'Deep midnight blue & ice cyan',
     scheme: 'dark',
     tokens: {
-      bg: '#0b0909',
-      'bg-elevated': '#131010',
-      surface: '#1b1515',
-      'surface-hover': '#261c1c',
-      border: '#2a2020',
-      'border-strong': '#452d2d',
-      fg: '#f6f1f1',
-      'fg-muted': '#a99999',
-      'fg-subtle': '#736363',
-      accent: '#e5131f',
-      'accent-fg': '#ffffff',
+      bg: '#080d14',
+      'bg-elevated': '#0e1520',
+      surface: '#162030',
+      'surface-hover': '#1f2c40',
+      border: '#1f2b3b',
+      'border-strong': '#34475f',
+      fg: '#eaf3fb',
+      'fg-muted': '#94a8bd',
+      'fg-subtle': '#647890',
+      accent: '#22d3ee',
+      'accent-fg': '#03141a',
       ok: '#4ade80',
       warn: '#fbbf24',
-      danger: '#ff8a8a',
+      danger: '#f87171',
     },
   },
   {
@@ -271,5 +271,5 @@ export function formatCssTokensSnippet(theme: Theme): string {
   const active = getPreset(detectActivePreset(theme))
   const resolved = resolveEffectiveTokens(theme)
   const lines = THEME_TOKENS.map(({ key }) => `  --${key}: ${resolved[key]};`)
-  return `/* LARXING Launcher — ${active.name} Palette */\n:root {\n  color-scheme: ${active.scheme};\n${lines.join('\n')}\n}\n`
+  return `/* VODKA Launcher — ${active.name} Palette */\n:root {\n  color-scheme: ${active.scheme};\n${lines.join('\n')}\n}\n`
 }

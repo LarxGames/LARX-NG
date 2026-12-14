@@ -3,10 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LARXING</title>
+  <title>Larxing</title>
 </head>
 <body>
   <div id="app"></div>
+
+  <!-- Intro / loading / file-select overlay. Static markup so the logo appears on the very first paint.
+       src/splash.ts drives its stages: intro -> loading -> pick -> done. -->
+  <div id="splash" data-stage="intro" data-tauri-drag-region>
+    <div class="sp-aurora" aria-hidden="true"></div>
+    <div class="sp-sparks" id="sp-sparks" aria-hidden="true"></div>
+    <div class="sp-stage" data-tauri-drag-region>
+      <div class="sp-logo-wrap">
+        <span class="sp-glow" aria-hidden="true"></span>
+        <span class="sp-ring" aria-hidden="true"></span>
+        <img class="sp-logo" src="/src/assets/larxing-logo.png" alt="Larxing" draggable="false">
+        <span class="sp-sheen" aria-hidden="true"></span>
+      </div>
+      <h1 class="sp-title">LARXING</h1>
+      <div class="sp-load" aria-live="polite">
+        <div class="sp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="sp-load-row"><span class="sp-status"></span><span class="sp-pct">0%</span></div>
+      </div>
+      <section class="sp-pick" id="sp-pick" hidden></section>
+    </div>
+  </div>
+
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

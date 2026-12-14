@@ -650,7 +650,7 @@ pub(crate) fn available_commit_headroom() -> Option<u64> {
     ok.then_some(m.ullAvailPageFile)
 }
 
-/// Optional card mirrors only. Adapted from dazacode's LARXING #919
+/// Optional card mirrors only. Adapted from dazacode's VODKA #919
 /// (LarpCity #1162, Kelvaroq 0091/0099). Opt in with a positive MiB
 /// count. A system-only mirror can itself need a CPU snapshot on writes.
 fn host_ram_floor_mb(value: Option<&str>) -> u64 {

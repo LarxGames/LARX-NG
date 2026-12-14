@@ -4,6 +4,7 @@
 node_modules/
 /apps/launcher/src-tauri/target/
 /apps/launcher/dist/
+/launcher/.pnpm-store/
 /launcher/src-tauri/target/
 /launcher/dist/
 

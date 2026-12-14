@@ -45,7 +45,12 @@ export function renderChoices(
     return `<button type="button" class="seg-btn" role="radio" id="${kind}-${esc(key)}-${index}" ${binding}
       aria-checked="${index === selected}" tabindex="${!disabled && index === entry ? 0 : -1}"${title}${disabled || opt.disabled ? ' disabled' : ''}>${esc(t(opt.label))}${count}</button>`
   }).join('')
-  return `<div class="segmented" role="radiogroup" aria-label="${esc(t(label))}">${buttons}</div>`
+  // Auto / Off / On (and Reflex's Boost) get the sliding state control instead of plain tabs.
+  const stateful = (kind === 'setting' || kind === 'option') &&
+    options.some(opt => opt.value === 'off') && options.some(opt => opt.value === 'on')
+  const cls = stateful ? 'segmented seg-state' : 'segmented'
+  const size = stateful ? ` style="--n:${options.length}"` : ''
+  return `<div class="${cls}"${size} role="radiogroup" aria-label="${esc(t(label))}">${buttons}</div>`
 }
 
 /** The caller passes only enabled items in DOM order, including in RTL. */

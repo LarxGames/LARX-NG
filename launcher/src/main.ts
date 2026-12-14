@@ -3,8 +3,7 @@ import { updateFrameMetrics } from './frameMetrics'
 import { renderMods, type ModChange, type ModList } from './mods'
 import { ShaderStats } from './shaderStats'
 import './mods.css'
-import { computeOptimization } from './optimize'
-import larxingLogo from './assets/larxing-logo.png'
+import { splashDone, splashFinishLoading, splashLoading, splashPicker, splashProgress } from './splash'
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import { getCurrentWebview } from '@tauri-apps/api/webview'
@@ -94,6 +93,7 @@ import { esc, navigationIndex, renderChoices, renderSwitch } from './ui'
 import './theme.css'
 import './style.css'
 import './shell.css'
+import './identity.css'
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'Play', label: 'Play', icon: icons.play },
@@ -482,7 +482,7 @@ function refineFailureNotice({ message: raw, startupError }: ProcessStatus): { t
   const isPagefileOom = /^Windows ran out of virtual memory \/ pagefile/i.test(raw)
   const gpuCode = /^GPU (?:failure|Driver Reset \/ Device Removed) \(0x(887a000[567])\)/i.exec(raw)?.[1]
   const isVramOom = /^Out of VRAM\b/i.test(raw)
-  if (/internal LARXING error|0xc0000409/i.test(raw) && !isVramOom) {
+  if (/internal VODKA error|0xc0000409/i.test(raw) && !isVramOom) {
     return { text: raw, actions: [logs] }
   }
   const missingFixes = setupChecks.filter(isBulkSetupFix)
@@ -740,7 +740,7 @@ function getPageTitleHtml(): string {
   if (tab !== 'Play') return esc(t(tab))
   if (process?.active && process.kind === 'play') return tx('Playing')
   if (process?.active && process.kind === 'shaders') return esc(t('Prepare Shaders'))
-  if (!ready) return tx('Set up LARXING')
+  if (!ready) return tx('Set up VODKA')
   return esc(t('Ready to play'))
 }
 
@@ -749,7 +749,7 @@ function getTopbarSubtitle(): string {
     case 'Play':
       return ready
         ? t('Changes save automatically')
-        : t('Select the game folder and larxing.exe.')
+        : t('Select the game folder and vodka.exe.')
     case 'Setup':
       return t('Check your PC for common problems.')
     case 'Settings':
@@ -1164,7 +1164,7 @@ function renderFirstRunSetup(): string {
         <li class="setup-step ${step2Done ? 'done' : step1Done ? 'now' : ''}">
           <span class="step-num">${step2Done ? icons.check : '2'}</span>
           <div class="step-copy">
-            <strong>${tx('Locate larxing.exe')}</strong>
+            <strong>${tx('Locate vodka.exe')}</strong>
             <small class="${pathStates.larpExe.state === 'error' ? 'bad' : ''}">${esc(
               step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? backendText(pathStates.larpExe.detail) : t('Found automatically when placed beside the launcher'),
             )}</small>
@@ -1423,14 +1423,9 @@ function renderPlay(): string {
       <section class="quick-card" aria-label="${tx('Quick graphics settings')}">
         <div class="section-head">
           <h2 class="section-title">${tx('Quick settings')}</h2>
-          <div class="section-head-actions">
-            <button type="button" class="btn sm primary" data-action="optimize-pc" title="${tx('Pick settings that suit this PC')}">
-              ${icons.spark}<span>${tx('Optimize for my PC')}</span>
-            </button>
-            <button type="button" class="link-btn" data-jump-settings="graphics">
-              <span>${tx('All settings')}</span>${icons.arrowRight}
-            </button>
-          </div>
+          <button type="button" class="link-btn" data-jump-settings="graphics">
+            <span>${tx('All settings')}</span>${icons.arrowRight}
+          </button>
         </div>
         <div id="quick-graphics-body">${renderQuickGraphicsInner()}</div>
       </section>
@@ -2353,7 +2348,7 @@ function drawSettingsTabContent(): void {
       <div class="flat-rows">
         <div class="setting-row">
           <div class="setting-info">
-            <span class="setting-label">${tx('LARXING version')}</span>
+            <span class="setting-label">${tx('VODKA version')}</span>
             <p class="setting-desc"><bdi dir="ltr">v${esc(boot.appVersion)}</bdi></p>
           </div>
           <div class="setting-control-cell">
@@ -2371,7 +2366,7 @@ function drawSettingsTabContent(): void {
           <div class="setting-row">
             <div class="setting-info">
               <span class="setting-label">${tx('Coming from LarpCity?')}</span>
-              <p class="setting-desc">${tx('Bring your story saves over. Your current LARXING saves are backed up first, never deleted.')}</p>
+              <p class="setting-desc">${tx('Bring your story saves over. Your current VODKA saves are backed up first, never deleted.')}</p>
             </div>
             <div class="setting-control-cell">
               <button type="button" class="btn sm" data-action="show-saves">
@@ -2625,7 +2620,7 @@ function renderRuntimes(): string {
             </article>`
         })
         .join('')
-    : `<div class="empty-state">${runtimeLoading ? t('Verifying local runtime SHA-256 digests…') : t('Configure larxing.exe first to inspect runtimes.')}</div>`
+    : `<div class="empty-state">${runtimeLoading ? t('Verifying local runtime SHA-256 digests…') : t('Configure vodka.exe first to inspect runtimes.')}</div>`
 
   return `
     <div class="runtimes-stack">
@@ -2639,7 +2634,7 @@ function renderRuntimes(): string {
             </span>
           </div>
           <div class="runtimes-dir">
-            <span class="runtimes-dir-text" title="${esc(root || t('Not configured'))}">${esc(root || t('Configure larxing.exe to set runtime directory'))}</span>
+            <span class="runtimes-dir-text" title="${esc(root || t('Not configured'))}">${esc(root || t('Configure vodka.exe to set runtime directory'))}</span>
             ${root ? `<button type="button" class="btn sm icon-only ghost" data-action="copy-runtime-dir" title="${tx('Copy runtime folder path')}" aria-label="${tx('Copy runtime folder path')}">${icons.copy}</button>` : ''}
           </div>
         </div>
@@ -3503,76 +3498,6 @@ function applyBestPreset(): void {
   refreshSettingsViewPreservingFocus()
 }
 
-const OPTIMIZED_KEY = 'larxing.optimized'
-
-/** Choose settings that suit this PC's graphics card and CPU, then save them. */
-async function applyOptimize(auto = false): Promise<void> {
-  const fail = (text: string) => {
-    if (!auto) setNotice(text, true)
-  }
-  if (!hardware) return fail(t('Hardware is still being detected. Try again in a moment.'))
-  if (isBusyProcess()) return fail(t('Stop the running game or shader job before optimizing.'))
-  if (!config.paths.dataDir) return fail(t('Set the data folder first (Settings → Game & Paths).'))
-
-  const stack = dlssFgStackState()
-  const plan = computeOptimization({
-    hardware,
-    isNvidia: isNvidiaGpu(),
-    dlssReady: stack.dlssReady,
-    streamlineReady: stack.streamlineReady,
-    mfgReady: stack.mfgReady,
-    runtimesChecked: stack.checked,
-  })
-  if (!plan) return fail(t('No graphics card was detected, so your settings were left unchanged.'))
-
-  Object.assign(config.launch, plan.launch)
-  settingsRequest++ // Invalidate older reads of settings.ini.
-  for (const [key, value] of Object.entries(plan.title)) {
-    if (value === 'default') delete values[key]
-    else values[key] = value
-    pendingSettingWrites[key] = value
-  }
-  try {
-    localStorage.setItem(OPTIMIZED_KEY, String(Date.now()))
-  } catch {
-    // Storage can be unavailable; the button still works.
-  }
-
-  const label = t('Optimized for this PC')
-  await Promise.all([
-    saveConfig(label).catch(() => undefined),
-    flushSettingWrites(label).catch(() => undefined),
-  ])
-
-  if (tab === 'Play') {
-    updateQuickGraphics()
-    updateFactsBar()
-  } else if (tab === 'Settings') {
-    refreshSettingsViewPreservingFocus()
-  }
-
-  const lines = plan.summary.map(([message, ...args]) => t(message, ...args)).join(' · ')
-  const missing = runtimesChecked && selectedRuntimes().pending.length > 0
-  const text = [
-    t('Optimized for {0}', compactGpuName(hardware.gpu)),
-    lines,
-    missing ? t('Install the recommended files under Runtimes for the best result.') : t('You can change any of these in Settings.'),
-  ].join('\n')
-  setNotice(text, false, missing ? [{ label: 'Open Runtimes', action: 'notice-open-runtimes', primary: true }] : undefined)
-}
-
-/** The first time the launcher opens, pick settings that suit this PC. */
-async function autoOptimizeOnce(): Promise<void> {
-  try {
-    if (localStorage.getItem(OPTIMIZED_KEY) !== null) return
-  } catch {
-    return
-  }
-  if (!config.paths.dataDir) return
-  await refreshSettings()
-  await applyOptimize(true)
-}
-
 async function resetActiveSettingsTab(): Promise<void> {
   if (settingsTab === 'keybinds') {
     capturingBind = null
@@ -3820,7 +3745,7 @@ function renderSaves(): string {
           <h2 class="card-title" id="saves-heading" tabindex="-1">${tx('Coming from LarpCity?')}</h2>
         </div>
         <p class="runtime-detail">${tx('Save destination')} <bdi dir="ltr" class="mod-path">${esc(dataDir)}</bdi></p>
-        <p class="runtime-detail">${tx('Bring your story saves over. Your current LARXING saves are backed up first, never deleted.')}</p>
+        <p class="runtime-detail">${tx('Bring your story saves over. Your current VODKA saves are backed up first, never deleted.')}</p>
       </div>
       <div class="runtimes-top-actions">
         <button type="button" class="btn sm" id="saves-browse" data-action="saves-browse">${icons.folder}<span>${tx('Pick folder')}</span></button>
@@ -3999,9 +3924,6 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
     case 'apply-best-preset':
       applyBestPreset()
       break
-    case 'optimize-pc':
-      await applyOptimize(false)
-      break
     case 'install-dlss-fg': {
       const stack = dlssFgStackState()
       const toInstall = stack.missingIds.length ? stack.missingIds : ['streamline', 'mfg']
@@ -4177,7 +4099,7 @@ function updateLocksClose(): boolean {
 function drawUpdateUi(): void {
   const close = document.querySelector<HTMLButtonElement>('[data-action="win-close"]')
   if (close) close.disabled = updateLocksClose()
-  const version = boot?.appVersion || '1.3.0'
+  const version = boot?.appVersion || '0.2.0'
   const railBtn = el<HTMLButtonElement>('rail-update-btn')
   if (railBtn) {
     railBtn.disabled = updateChecking || updateInstalling
@@ -4188,10 +4110,10 @@ function drawUpdateUi(): void {
       railBtn.innerHTML = `<span class="rail-update-ver">v${esc(version)}</span><span class="rail-update-label">${tx('Checking…')}</span>`
     } else if (updateInfo?.updateAvailable) {
       railBtn.innerHTML = `<span class="dot live"></span><span class="rail-update-label">${tx('Update v{0}', updateInfo.latestVersion)}</span>`
-      railBtn.title = t('LARXING v{0} is available — click to install', updateInfo.latestVersion)
+      railBtn.title = t('VODKA v{0} is available — click to install', updateInfo.latestVersion)
     } else {
       railBtn.innerHTML = `<span class="rail-update-ver">v${esc(version)}</span><span class="rail-update-label">${tx('Check updates')}</span>`
-      railBtn.title = t('LARXING v{0} — check for updates (GitHub, mirror git.gtahub.st)', version)
+      railBtn.title = t('VODKA v{0} — check for updates (GitHub, mirror git.gtahub.st)', version)
     }
   }
 
@@ -4231,7 +4153,7 @@ function drawUpdateUi(): void {
     banner.innerHTML = `
       <div class="update-banner-head">
         <div class="update-banner-copy">
-          <strong>${tx('LARXING v{0} is available', updateInfo.latestVersion)}</strong>
+          <strong>${tx('VODKA v{0} is available', updateInfo.latestVersion)}</strong>
           <small>${tx('Installed v{0}{1} · Verified with SHA-256 from {2}', updateInfo.currentVersion, sizeText, updateInfo.source ?? 'GitHub')}</small>
         </div>
         <div class="update-banner-actions">
@@ -4259,7 +4181,7 @@ async function checkForUpdates(manual: boolean): Promise<void> {
     if (info.updateAvailable) {
       updateDismissed = false
     } else if (manual) {
-      setNotice(t('LARXING v{0} is up to date.', info.currentVersion))
+      setNotice(t('VODKA v{0} is up to date.', info.currentVersion))
     }
   } catch (error) {
     if (manual) setNotice(error, true)
@@ -4319,8 +4241,8 @@ async function showPreviousVersions(): Promise<void> {
     next.onclick = () => {
       const version = picker.value
       if (!versions.some(v => v.latestVersion === version)) return
-      title.textContent = t('Install LARXING v{0}?', version)
-      status.textContent = t('This replaces LARXING and its launcher. Your game and saves stay in place. Older versions may ignore newer settings.')
+      title.textContent = t('Install VODKA v{0}?', version)
+      status.textContent = t('This replaces VODKA and its launcher. Your game and saves stay in place. Older versions may ignore newer settings.')
       picker.parentElement!.hidden = true
       next.textContent = t('Install and restart')
       cancel.focus()
@@ -4339,7 +4261,7 @@ async function showPreviousVersions(): Promise<void> {
 async function installUpdate(version?: string): Promise<void> {
   if (updateInstalling || modsBusy || setupBusy) return
   if (isBusyProcess()) {
-    setNotice(t('Stop LARXING before installing an update.'), true)
+    setNotice(t('Stop VODKA before installing an update.'), true)
     return
   }
   if (runtimeBusy) {
@@ -4760,7 +4682,7 @@ function wireEvents(): void {
  * space. Design size 1040x700 = 100 %. A fixed scale can be picked in Appearance.
  * ============================================================================ */
 
-const UI_SCALE_KEY = 'larxing.uiScale'
+const UI_SCALE_KEY = 'vodka.uiScale'
 const UI_SCALE_CHOICES: [string, string][] = [
   ['auto', 'Auto'],
   ['0.9', '90%'],
@@ -4845,12 +4767,11 @@ function mountShell(): void {
 
       <div class="shell">
         <aside class="rail" aria-label="${tx('Launcher navigation')}">
-          <div class="wordmark" data-tauri-drag-region aria-label="LARXING">
-            <span class="wordmark-credit" data-tauri-drag-region>Port credit vodka</span>
-            <img class="wordmark-logo" src="${larxingLogo}" alt="LARXING" draggable="false" data-tauri-drag-region>
-            <span class="wordmark-by" data-tauri-drag-region>By Larx</span>
+          <div class="wordmark" data-tauri-drag-region aria-label="Larxing ${tx('by skuza')}">
+            <span class="wordmark-name" data-tauri-drag-region>Larxing</span>
+            <span class="wordmark-by" data-tauri-drag-region>${tx('by skuza')}</span>
           </div>
-          <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="${tx('Primary views')}">
+          <nav class="rail-nav" role="tablist" aria-orientation="horizontal" aria-label="${tx('Primary views')}">
             ${TABS.map(
               item => `
               <button type="button" class="nav-item" id="tab-${item.id}" role="tab"
@@ -4867,17 +4788,17 @@ function mountShell(): void {
           </nav>
           <div class="rail-footer">
             <div class="rail-links">
-              <button type="button" class="rail-link fluxer" data-action="open-link" data-link="fluxer" title="${tx('Join the LARXING server on Fluxer')}">
+              <button type="button" class="rail-link fluxer" data-action="open-link" data-link="fluxer" title="${tx('Join the VODKA server on Fluxer')}">
                 <span class="rail-link-icon">${icons.chat}</span>
-                <span class="rail-link-text"><strong>${tx('Join Fluxer')}</strong><small>${tx('LARXING community')}</small></span>
+                <span class="rail-link-text"><strong>${tx('Join Fluxer')}</strong><small>${tx('VODKA community')}</small></span>
               </button>
-              <button type="button" class="rail-link kofi" data-action="open-link" data-link="kofi" title="${tx('Support LARXING on Ko-fi')}">
+              <button type="button" class="rail-link kofi" data-action="open-link" data-link="kofi" title="${tx('Support VODKA on Ko-fi')}">
                 <span class="rail-link-icon">${icons.kofi}</span>
-                <span class="rail-link-text"><strong>${tx('Support LARXING')}</strong><small>${tx('Buy me a Ko-fi')}</small></span>
+                <span class="rail-link-text"><strong>${tx('Support VODKA')}</strong><small>${tx('Buy me a Ko-fi')}</small></span>
               </button>
             </div>
             <button type="button" class="rail-update-btn" id="rail-update-btn" data-action="check-update" title="${tx('Check for updates (GitHub, mirror git.gtahub.st)')}">
-              <span class="rail-update-ver">v1.3.0</span>
+              <span class="rail-update-ver">v0.2.0</span>
               <span class="rail-update-label">${tx('Check updates')}</span>
             </button>
           </div>
@@ -4890,7 +4811,7 @@ function mountShell(): void {
                 <h1 class="page-title" id="topbar-title">${tx('Play')}</h1>
                 <p class="page-meta" id="topbar-meta"></p>
               </header>
-              <div class="update-banner" id="update-banner" role="region" aria-label="${tx('LARXING update')}" hidden></div>
+              <div class="update-banner" id="update-banner" role="region" aria-label="${tx('VODKA update')}" hidden></div>
               <div class="notice" id="notice" role="status" hidden></div>
               <div id="pane" role="tabpanel"></div>
             </div>
@@ -4951,11 +4872,17 @@ async function changeLanguage(value: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
+  // Intro logo -> loading bar -> file select -> menu (see splash.ts).
+  void splashLoading()
+  splashProgress(6, 'Starting…')
   boot = await invoke<Bootstrap>('bootstrap')
   config = boot.config
+  splashProgress(22, 'Reading settings…')
   await setLanguage(config.language, boot.systemLanguage).catch(() => setLanguage('en', null))
+  splashProgress(38, 'Preparing interface…')
   mountShell()
   definitions = new Map(boot.definitions.map(def => [def.key, def]))
+  splashProgress(48)
 
   await Promise.all([
     listen<ProcessStatus>('process-status', ({ payload }) => {
@@ -5009,6 +4936,7 @@ async function main(): Promise<void> {
     }),
   ])
 
+  splashProgress(66, 'Preparing interface…')
   applyThemeToDocument(config.theme)
   wireEvents()
   renderPane()
@@ -5023,7 +4951,9 @@ async function main(): Promise<void> {
     setNotice(boot.notice + '\n' + boot.configPath, true)
   }
 
-  void refreshReady()
+  splashProgress(80, 'Checking files…')
+  await refreshReady()
+  splashProgress(92, 'Almost ready…')
   void refreshSettings()
   void refreshBindings()
   if (config.paths.larpExe) {
@@ -5049,12 +4979,53 @@ async function main(): Promise<void> {
       updateChrome()
       const meta = el('topbar-meta')
       if (meta && tab === 'Play') meta.textContent = getTopbarSubtitle()
-      void autoOptimizeOnce()
     })
     .catch(error => setNotice(error, true))
+
+  await splashFinishLoading()
+  await runStartupPicker()
+  await splashDone()
 }
 
-void main().catch(error => {
+/** After loading, ask for the game folder and vodka.exe before showing the menu. */
+async function runStartupPicker(): Promise<void> {
+  await splashPicker({
+    rows: () => [
+      {
+        id: 'gameDir',
+        title: t('Choose your game folder'),
+        hint: pathStates.gameDir.state === 'ok'
+          ? config.paths.gameDir
+          : pathStates.gameDir.state === 'error'
+            ? backendText(pathStates.gameDir.detail)
+            : t('Folder containing game_scarlett_master.exe'),
+        done: pathStates.gameDir.state === 'ok',
+        error: pathStates.gameDir.state === 'error',
+        action: pathStates.gameDir.state === 'ok' ? t('Change') : t('Choose Folder'),
+      },
+      {
+        id: 'larpExe',
+        title: t('Locate vodka.exe'),
+        hint: pathStates.larpExe.state === 'ok'
+          ? config.paths.larpExe
+          : pathStates.larpExe.state === 'error'
+            ? backendText(pathStates.larpExe.detail)
+            : t('Found automatically when placed beside the launcher'),
+        done: pathStates.larpExe.state === 'ok',
+        error: pathStates.larpExe.state === 'error',
+        action: pathStates.larpExe.state === 'ok' ? t('Change') : t('Browse'),
+      },
+    ],
+    pick: async id => {
+      await pickPath(id as keyof Paths)
+      await refreshReady()
+    },
+  })
+}
+
+void main().catch(async error => {
   if (!el('notice')) mountShell()
   setNotice(error, true)
+  // Never leave the overlay covering an error message.
+  await splashDone()
 })
